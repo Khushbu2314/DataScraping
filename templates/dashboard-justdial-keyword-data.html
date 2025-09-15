@@ -1,0 +1,115 @@
+{% extends 'dashboard-template.html' %}
+<!-- Title Block -->
+{% block title %}
+<title>JustDial Keywords</title>
+<meta content="" name="description" />
+<meta content="" name="keywords" />
+<style>
+    input[type="file"] {
+        display: none;
+    }
+
+    .trans-button {
+        background-color: transparent;
+        border: none;
+        outline: none;
+        padding: 0;
+    }
+
+    .animate-trans {
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .animate-trans:hover {
+        transform: rotate(360deg);
+    }
+</style>
+{% endblock %}
+<!-- Include sidebar -->
+{% block sidebar %}{% endblock %}
+
+<!-- Main Block -->
+{% block main %}
+<div class="">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-12 col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">JustDial Data Scraping</h5>
+                        <input type="hidden" id="selected_city"
+                            value="{{ result.city if result and result.city else '' }}">
+                        <div class="d-flex justify-content-between mb-3">
+                            <form method="POST" action="{{ url_for('justdial_keyword') }}"
+                                class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <label for="fname" class="form-label mb-1">Service:</label>
+                                    <input type="text" id="fname" name="service"
+                                        class="search-icon rounded-3 px-4 py-2 border"
+                                        value="{{result.keyword if result.keyword else ''}}" />
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm search-button1">Add Service
+                                    Name</button>
+                            </form>
+                        </div>
+                        {% if error %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ error }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endif %}
+
+                        <table class="styled-table" id="ip-table">
+                            <thead>
+                                <tr>
+                                    <th>Sr. No</th>
+                                    <th>Service</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if result.data|length > 0 %}
+                                {% for dat in result.data %}
+                                <tr>
+                                    <td data-label="Sr. No">
+                                        <input type="checkbox" name="selected" value="{{ dat.id }}"
+                                            data-service="{{ dat.keyword }}">
+                                        {{ dat.id }}
+                                    </td>
+                                    <td data-label="Service">{{ dat.keyword }}</td>
+                                </tr>
+                                {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td colspan="2">
+                                        <div class="d-flex justify-content-center w-100">
+                                            <div>
+                                                Add Service Name!
+                                                <button type="button" class="search-button1" data-bs-toggle="modal"
+                                                    data-bs-target="#addModal">
+                                                    <i class="bi bi-plus-lg"></i> Add Service Name
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                        <form method="POST" action="{{ url_for('justdial_data') }}" class="d-inline"
+                            id="scrapeDataForm">
+                            <input type="hidden" name="city" id="formCity">
+                            <input type="hidden" name="service" id="formService">
+                            <button type="submit" class="btn btn-primary btn-sm search-button1">Get The Scraped
+                                Data</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this line to include the JavaScript file -->
+<script src="{{ url_for('static', filename='js/city_keyword_data.js') }}"></script>
+
+{% endblock %}

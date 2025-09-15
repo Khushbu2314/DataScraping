@@ -1,0 +1,92 @@
+{% extends 'dashboard-template.html' %}
+<!-- Title Block -->
+{% block title %}
+<title>JustDial Data Scraping</title>
+<meta content="" name="description" />
+<meta content="" name="keywords" />
+<style>
+    input[type="file"] {
+        display: none;
+    }
+
+    .trans-button {
+        background-color: transparent;
+        border: none;
+        outline: none;
+        padding: 0;
+    }
+
+    .animate-trans {
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .animate-trans:hover {
+        transform: rotate(360deg);
+    }
+</style>
+{% endblock %}
+<!-- Include sidebar -->
+{% block sidebar %}{% endblock %}
+
+<!-- Main Block -->
+{% block main %}
+<div class="">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-12 col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">JustDial Data Scraping</h5>
+                        <div class="d-flex justify-content-between mb-3">
+                            {% if results and results.data and results.city and results.service %}
+                            <div class="me-3">
+                                <strong>Selected City: {{ results.city }}</strong>
+                            </div>
+                            <div class="me-3">
+                                <strong>Selected Service: {{ results.service }}</strong>
+                            </div>
+                            {% endif %}
+                            {% if error %}
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                {{ error }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                    aria-label="Close"></button>
+                            </div>
+                            {% endif %}
+                            <table class="styled-table" id="ip-table">
+                                <thead>
+                                    <tr>
+                                        <!-- <th>Sr. No</th> -->
+                                        <th>Company Name</th>
+                                        <th>Phone Number</th>
+                                        <th>Email</th>
+                                        <th>City</th>
+                                        <th>Scraped_at</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for company in results.data %}
+                                    <tr>
+                                        <!-- <td data-label="Sr. No">
+                                            <input type="checkbox" name="selected" value="{{ company.id }}"
+                                                data-service="{{ company.service }}">
+                                        </td> -->
+                                        <td data-label="Company Name">{{ company.company_name }}</td>
+                                        <td data-label="Phone Number">{{ company.phone_number }}</td>
+                                        <td data-label="Email">{{ company.email }}</td>
+                                        <td data-label="City">{{ company.location }}</td>
+                                        <td data-label="Scraped_at">{{ company.scraped_at }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add this line to include the JavaScript file -->
+        <script src="{{ url_for('static', filename='js/city_keyword_data.js') }}"></script>
+
+        {% endblock %}
